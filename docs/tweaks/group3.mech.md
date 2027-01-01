@@ -92,16 +92,19 @@ src detail: optimizerduck-revitool.md, winutil-regtweaks.md
 `whesvc` Start=4; tasks `\Microsoft\Windows\PerformanceTrace\*`. Default Automatic. `whesvc.dll` reads what to trace from OneSettings (`/onesettings/module_config`, `/trace/profile`). Revert: Start=2.
 src detail: found on a Remora system (26300.10251)
 
+### svc.netbios-helper
+`lmhosts` Start=4. Default Manual with triggers. It only serves NetBT, which `svc.netbt` switches off. Revert: Start=3.
+
 ### svc.bluetooth
 `bthserv` Start=3 or 4 (RS safelist: Manual/Disabled for gaming). OD keeps BthAvctpSvc and BthHFSrv Automatic and bthserv Manual. Default Manual (3). Disabling kills all Bluetooth devices. Revert: Start=3.
 src detail: winutil-regtweaks.md, optimizerduck-revitool.md
 
 ### svc.xbox-services
-`XblAuthManager`=4, `XblGameSave`=4, `XboxNetApiSvc`=4 (WH options; WH recommended/default Manual). `XboxGipSvc` is intentionally excluded: ReviOS service-grouping note says svchost regrouping must not break XboxGipSvc (Xbox accessories). OD bulk table keeps all four Manual. Independent from Xbox app removal (appx group). Default Manual (3). Revert: Start=3.
+`XblAuthManager`=4, `XblGameSave`=4, `XboxNetApiSvc`=4 (WH options; WH recommended/default Manual). `XboxGipSvc` is intentionally excluded: ReviOS service-grouping note says svchost regrouping must not break XboxGipSvc (Xbox accessories). OD bulk table keeps all four Manual. Independent from Xbox app removal (appx group). Also `\Microsoft\XblGameSave\XblGameSaveTask` (RM). Default Manual (3). Revert: Start=3.
 src detail: winhance.md, optimizerduck-revitool.md, playbook.md
 
 ### svc.cdp-connected-devices
-`CDPSvc`=4 and `CDPUserSvc`=4 (the latter is a per-user template service: also set `HKLM\SYSTEM\CurrentControlSet\Services\CDPUserSvc\Start`; per-session instance has a _xxxxx suffix). WH only; risk med. Defaults: CDPSvc Automatic (delayed), CDPUserSvc Automatic. Revert: Start=2.
+`CDPSvc`=4 and `CDPUserSvc`=4 (the latter is a per-user template service: also set `HKLM\SYSTEM\CurrentControlSet\Services\CDPUserSvc\Start`; per-session instance has a _xxxxx suffix). WH only; risk med. Defaults: CDPSvc Automatic (delayed), CDPUserSvc Automatic. Revert: Start=2. Measured on 26300.10251 with both off: ports TCP 5040 and UDP 5050 close, Night Light still switches in Settings, clipboard history still works. AtlasOS keeps CDPSvc on Manual for Night Light; not needed here.
 src detail: winhance.md
 
 ### svc.geolocation-maps
@@ -369,6 +372,9 @@ Found on a Remora system (26300.10251); what they do comes from the task descrip
 - `Diagnosis\RecommendedTroubleshootingScanner`: asks `troubleshooting.microsoft.com/api/Mitigation` and runs what it gets.
 - `Sustainability\PowerGridForecastTask` (daily): writes `%ProgramData%\Microsoft\Windows\PowerGrid\Forecast.json` for Windows Update.
 - `WindowsAI\Settings\InitialConfiguration` (in task.click-to-do-models): installs the model of the Settings agent unless `DisableSettingsAgent` is set.
+
+### task.unused-business
+`RemoteAssistance\RemoteAssistanceTask` (the feature is off: `fAllowToGetHelp`=0), `Hotpatch\Monitoring` (`hpatchmonTask.cmd` stops at once when no hotpatch is registered, which needs an Enterprise or similar licence and VBS; it ran at every start and sign-in), `EDP\*` (Windows Information Protection, discontinued).
 
 ### task.etw-diagnostic-channels
 Not a task: `wevtutil sl Microsoft-Windows-SleepStudy/Diagnostic /q:false`, `wevtutil sl Microsoft-Windows-Kernel-Processor-Power/Diagnostic /q:false`, `wevtutil sl Microsoft-Windows-UserModePowerService/Diagnostic /q:false` (FINALIZE.cmd). `%SystemRoot%\System32\SleepStudy` cleaned by perf.disk-cleanup-oneshot. Revert: `/e:true`.

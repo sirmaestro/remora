@@ -44,6 +44,10 @@ try {
     $sel = Select-Tweaks -Profile 'selftest'
     Check 'profile wildcard selects all' ($sel.Count -eq 8)
     Check 'phase ordering: test.dword first' ($sel[0].Id -eq 'test.dword')
+    $skip = Select-Tweaks -Profile 'selftest' -Skip 'test.exec,test.del*'
+    Check '-Skip leaves tweaks out' ($skip.Count -gt 0 -and $skip.Count -lt $sel.Count -and @($skip | Where-Object { $_.Id -eq 'test.exec' -or $_.Id -like 'test.del*' }).Count -eq 0)
+    $threw = $false; try { [void](Select-Tweaks -Profile 'selftest' -Skip 'test.exce') } catch { $threw = $true }
+    Check '-Skip refuses a name that does not exist' $threw
     $only = Select-Tweaks -Profile 'selftest' -Only 'test.exec,test.del*'
     Check '-Only filters with wildcards' ($only.Count -eq 2)
 

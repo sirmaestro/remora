@@ -9,6 +9,7 @@
     validate                                                  check catalog + profiles for errors
     plan      [-Profile P] [-Only ids] [-Detail]            dry run: shows what would change (never writes)
     apply     [-Profile P] [-Only ids] [-Yes] [-DriftOnly]  apply pending tweaks (needs admin); snapshots first
+              [-Skip ids]                                    leave these out, e.g. -Skip svc.xbox-services (also for list and plan)
     status    [-Profile P]                                   report tweaks that Windows reverted (drift)
     revert    [-Run <id|last>] [-Only ids] [-Yes]           restore the state captured before apply
     schedule  -Profile P | -Remove                           run 'apply -DriftOnly' at startup/logon as SYSTEM
@@ -33,6 +34,7 @@ param(
     [string]$Profile,
     [string[]]$Only,
     [string[]]$Category,
+    [string[]]$Skip,
     [string]$Run,
     [switch]$Yes,
     [switch]$DriftOnly,
@@ -86,10 +88,10 @@ try {
     if (Test-IsAdmin) { Protect-DataDir }
     switch ($Command) {
         'help' { Get-Help $PSCommandPath -Detailed | Out-String | Write-Host }
-        'list' { Invoke-List -Profile $Profile -Only $Only -Category $Category }
+        'list' { Invoke-List -Profile $Profile -Only $Only -Category $Category -Skip $Skip }
         'validate' { $bad = Invoke-Validate; if ($bad -gt 0) { $code = 1 } }
-        'plan' { $code = Invoke-Plan -Profile $Profile -Only $Only -Category $Category -Detail:$Detail -PendingOnly:$PendingOnly }
-        'apply' { $code = Invoke-Apply -Profile $Profile -Only $Only -Category $Category -Yes:$Yes -DriftOnly:$DriftOnly -NoExplorerRestart:$NoExplorerRestart -Force:$Force -NoFinish:$NoFinish }
+        'plan' { $code = Invoke-Plan -Profile $Profile -Only $Only -Category $Category -Skip $Skip -Detail:$Detail -PendingOnly:$PendingOnly }
+        'apply' { $code = Invoke-Apply -Profile $Profile -Only $Only -Category $Category -Skip $Skip -Yes:$Yes -DriftOnly:$DriftOnly -NoExplorerRestart:$NoExplorerRestart -Force:$Force -NoFinish:$NoFinish }
         'status' { $code = Invoke-Status -Profile $Profile -Only $Only -Category $Category }
         'revert' { $code = Invoke-Revert -Run $(if ($Run) { $Run } else { $Arg }) -Only $Only -Yes:$Yes }
         'schedule' { $code = Invoke-Schedule -Profile $Profile -Remove:$Remove }

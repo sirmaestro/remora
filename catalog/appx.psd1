@@ -348,7 +348,7 @@
             Risk = 'med'
             Phase = 30
             Source = 'RV,WU,WH,OD'
-            Note = 'Without Game Bar, Win+G and some games open ms-gamebar links and Windows asks for an app. The links go to systray.exe, which does nothing. Xbox.TCUI and the identity provider stay: games use them to sign in.'
+            Note = 'Without Game Bar, Win+G and some games open ms-gamebar links and Windows asks for an app. The links go to systray.exe, which does nothing. Xbox.TCUI and the identity provider stay, so that svc.xbox-services can be undone.'
             Actions = @(
                 @{ Type = 'Registry'; Path = 'HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR'; Name = 'AppCaptureEnabled'; Kind = 'DWord'; Value = 0 }
                 @{ Type = 'Registry'; Path = 'HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR'; Name = 'AllowGameDVR'; Kind = 'DWord'; Value = 0 }

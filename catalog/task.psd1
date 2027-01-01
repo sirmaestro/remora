@@ -196,6 +196,16 @@
             Actions = @( @{ Type = 'ScheduledTask'; Path = '\Microsoft\Windows\Sustainability\'; Name = 'PowerGridForecastTask'; State = 'Disabled' } )
         }
         @{
+            Id = 'task.unused-business'; Name = 'Disable tasks for features this PC does not use (Remote Assistance, hotpatch monitor, Windows Information Protection)'
+            Risk = 'low'; Phase = 20; Source = 'RM'
+            Note = 'Remote Assistance is already off. Hotpatching needs an Enterprise licence. Windows Information Protection (EDP) is discontinued.'
+            Actions = @(
+                @{ Type = 'ScheduledTask'; Path = '\Microsoft\Windows\RemoteAssistance\'; Name = 'RemoteAssistanceTask'; State = 'Disabled' }
+                @{ Type = 'ScheduledTask'; Path = '\Microsoft\Windows\Hotpatch\'; Name = 'Monitoring'; State = 'Disabled' }
+                @{ Type = 'ScheduledTask'; Path = '\Microsoft\Windows\EDP\'; Name = '*'; State = 'Disabled' }
+            )
+        }
+        @{
             Id = 'task.etw-diagnostic-channels'; Name = 'Turn off SleepStudy, Kernel-Processor-Power and UserModePowerService diagnostic ETW channels'
             Risk = 'low'; Phase = 20; Source = 'RV'
             Note = 'wevtutil, not a task. Revert re-enables the channels.'

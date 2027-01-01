@@ -27,7 +27,21 @@ Run from an elevated PowerShell (`plan`, `list`, `validate`, `status` also work 
 .\remora.ps1 backup import -Path D:\backup # after it: put them back
 ```
 
-`-Only` takes comma-separated ids with wildcards (`'priv.*,svc.diagtrack'`), `-Category` takes id prefixes (`priv`, `svc`, `appx` ...).
+`-Only` takes comma-separated ids with wildcards (`'priv.*,svc.diagtrack'`), `-Category` takes id prefixes (`priv`, `svc`, `appx` ...), and `-Skip` leaves ids out.
+
+### Off by default, easy to keep
+
+| Tweak | What stops working |
+|---|---|
+| `svc.xbox-services` | Xbox sign-in and cloud saves: Game Pass, Store games, and Steam games that ask for an Xbox account. The controller service stays on. |
+| `svc.cdp-connected-devices` | Phone Link, Nearby Sharing and Dynamic Lock |
+
+```powershell
+.\remora.ps1 apply -Profile playbook -Skip svc.xbox-services      # keep it from the start
+.\remora.ps1 revert -Only svc.xbox-services                       # get it back later; then restart
+```
+
+Use `-Skip` again every time you apply a whole profile, or untick the tweak in `TWEAKS.md` and run `tools\New-Profiles.ps1` to keep it for good. Phone Link itself is an app that Remora removes: for that one, install it again from the Store too.
 
 ### Profiles (generated from the `[x]` ticks in TWEAKS.md by `tools\New-Profiles.ps1`)
 
@@ -112,7 +126,7 @@ pwsh -File tests\vm\Invoke-VmTest.ps1 -Phase Update           # needs a VM with 
 ## Safety notes
 
 - **Do not clean up the component store once the removal cabs are on** (`component-removal`, `playbook`): no `DISM /StartComponentCleanup`, no `/ResetBase`, no "Windows Update Cleanup" in Disk Cleanup. In the playbook's tests, a cleanup after a later cumulative update left the store damaged, and `DISM /RestoreHealth` made it worse. Windows kept working and updating, but a repair install or a new Windows version may fail. Remora never runs a cleanup. This was not tested with Remora itself, which uses the same kind of cabs.
-- Game Bar is removed, so screen recording with Win+Alt+R is gone too. Games still sign in to Xbox.
+- Game Bar is removed, so screen recording with Win+Alt+R is gone too.
 - Store apps do not run in the background: a closed one no longer updates or notifies. Desktop programs are not affected. The switch per app in Settings does not override this. To let one app through (its family name comes from `Get-AppxPackage *name*`; separate several with `\0`):
   ```powershell
   reg add HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy /v LetAppsRunInBackground_ForceAllowTheseApps /t REG_MULTI_SZ /d <family name> /f

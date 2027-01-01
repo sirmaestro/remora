@@ -100,7 +100,7 @@ function Get-ProfileDefinition {
 
 function Select-Tweaks {
     <# Resolve a selection into an ordered list of tweak hashtables. Order: Phase, then profile order. #>
-    param([string]$Profile, [string[]]$Only, [string[]]$Category)
+    param([string]$Profile, [string[]]$Only, [string[]]$Category, [string[]]$Skip)
     $cat = Get-Catalog
     $ids = @()
     if ($Profile) {
@@ -120,6 +120,11 @@ function Select-Tweaks {
     if ($Category) {
         $cats = @($Category | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() })
         $ids = @($ids | Where-Object { $p = ($_ -split '\.')[0]; $cats -contains $p })
+    }
+    foreach ($pat in @($Skip | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {
+        # A typo must not silently apply what the user wants to keep.
+        if (@($cat.Keys | Where-Object { $_ -like $pat }).Count -eq 0) { throw "-Skip '$pat' matches no catalog tweak." }
+        $ids = @($ids | Where-Object { $_ -notlike $pat })
     }
     $seen = @{}; $out = @(); $n = 0
     foreach ($id in $ids) {

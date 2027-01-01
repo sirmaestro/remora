@@ -106,7 +106,7 @@ else is better. First step: the leftover scheduled tasks (`task.soft-landing` an
 and Revert 5 of 5 checks passed.
 
 **Second round of leftovers (2027-01-02):** 11 more tweaks and one extended (`svc.whesvc`, `net.llmnr-off`, `feat.workfolders-client`, `task.speech-models` and others), and
-`revert` now works per action. Apply 11 of 11 and Revert 5 of 5 checks passed. What was left on, and why, is in AGENTS.md.
+`revert` now works per action. Apply 11 of 11 and Revert 5 of 5 checks passed. What was left on, and why, is in AGENTS.md. After that the Xbox services and the Connected Devices Platform went off too, both optional (`-Skip`).
 
 §7 below and the 2026-10-17 CBS lines are **superseded** by this section; they are kept for history.
 

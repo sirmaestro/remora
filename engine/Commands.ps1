@@ -94,8 +94,8 @@ function Write-StatusLine {
 }
 
 function Invoke-List {
-    param([string]$Profile, [string[]]$Only, [string[]]$Category)
-    $tweaks = Select-Tweaks -Profile $Profile -Only $Only -Category $Category
+    param([string]$Profile, [string[]]$Only, [string[]]$Category, [string[]]$Skip)
+    $tweaks = Select-Tweaks -Profile $Profile -Only $Only -Category $Category -Skip $Skip
     foreach ($t in $tweaks) {
         '{0,-44} {1,-4} p{2,-3} {3}' -f $t.Id, $t.Risk, (Get-Prop $t 'Phase' 20), $t.Name
     }
@@ -117,8 +117,8 @@ function Invoke-Validate {
 }
 
 function Invoke-Plan {
-    param([string]$Profile, [string[]]$Only, [string[]]$Category, [switch]$Detail, [switch]$PendingOnly)
-    $tweaks = Select-Tweaks -Profile $Profile -Only $Only -Category $Category
+    param([string]$Profile, [string[]]$Only, [string[]]$Category, [string[]]$Skip, [switch]$Detail, [switch]$PendingOnly)
+    $tweaks = Select-Tweaks -Profile $Profile -Only $Only -Category $Category -Skip $Skip
     if (-not (Test-IsAdmin)) { Write-Log WARN 'Not elevated: HKLM reads work, but capability/feature/bcdedit/all-users Appx state is incomplete and other users'' hives are not inspected.' }
     $counts = @{}
     foreach ($t in $tweaks) {
@@ -138,13 +138,13 @@ function Invoke-Plan {
 }
 
 function Invoke-Apply {
-    param([string]$Profile, [string[]]$Only, [string[]]$Category, [switch]$Yes, [switch]$DriftOnly, [switch]$NoExplorerRestart, [switch]$Force, [switch]$NoFinish)
+    param([string]$Profile, [string[]]$Only, [string[]]$Category, [string[]]$Skip, [switch]$Yes, [switch]$DriftOnly, [switch]$NoExplorerRestart, [switch]$Force, [switch]$NoFinish)
     Assert-Admin
     Enter-RemoraLock
     $script:LastWork = 0
     $b = Get-BuildNumber
     if ($b -lt $script:MinBuild -and -not $Force) { throw "Build $b is older than the supported minimum $script:MinBuild (Windows 11 24H2). Use -Force to override." }
-    $tweaks = Select-Tweaks -Profile $Profile -Only $Only -Category $Category
+    $tweaks = Select-Tweaks -Profile $Profile -Only $Only -Category $Category -Skip $Skip
     $state = Get-State
     if ($DriftOnly) { $tweaks = @($tweaks | Where-Object { $state.Applied.ContainsKey($_.Id) -or $state.Retry.ContainsKey($_.Id) }) }
 

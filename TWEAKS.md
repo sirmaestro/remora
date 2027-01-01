@@ -1,6 +1,6 @@
 # Tweak Pick-List
 
-Everything the reference projects offer, merged and de-duplicated into **515 selectable items**. You decide what goes into the tool: tick `[x]` the ones you want, leave the rest `[ ]`. Anything left unticked is not implemented.
+Everything the reference projects offer, merged and de-duplicated into **517 selectable items**. You decide what goes into the tool: tick `[x]` the ones you want, leave the rest `[ ]`. Anything left unticked is not implemented.
 
 - **Details for each item** (exact registry paths, values, service names, package names, per-source differences, revert hints) are in `docs/tweaks/group1..4.mech.md`, under a `### <id>` heading matching the id here.
 - Raw, un-merged inventories per project are in `docs/inventory/`.
@@ -30,7 +30,7 @@ Everything the reference projects offer, merged and de-duplicated into **515 sel
 
 Hibernate + Fast Startup off, Defender disable, remove Edge / OneDrive / Teams, remove Photos / Dev Home / Phone Link / Cross Device, remove Copilot + Recall (app, policies, optional feature), dark mode, transparency off, legacy context menu, remove pinned Start items.
 
-**Deliberately not ticked** (you did not choose them): Xbox sign-in components and Gaming Services, Revision wallpaper, automatic maintenance off, browser install, and the broad AI-package removal (`ai.remove-ai-platform-packages`: AIX, CoreAI, WindowsWorkload and others; I judged this beyond "remove Recall and Copilot").
+**Deliberately not ticked** (you did not choose them): Xbox sign-in apps and Gaming Services (the Xbox services are ticked since 2027-01-02), Revision wallpaper, automatic maintenance off, browser install, and the broad AI-package removal (`ai.remove-ai-platform-packages`: AIX, CoreAI, WindowsWorkload and others; I judged this beyond "remove Recall and Copilot").
 
 ### Things to know before ticking
 
@@ -235,7 +235,7 @@ Appx ids name the package Name (family name = Name + `_<publisherId>`; resolve a
 - [ ] **appx.xbox-identity-provider** — Xbox Identity Provider (Microsoft.XboxIdentityProvider) · risk: med · src: WU,WH,OD · rec: ⚠️ · ⚠️ Breaks MS-account sign-in in non-Xbox games/apps; XboxGipSvc also affected
 - [ ] **appx.xbox-tcui** — Xbox Live in-game UI (Microsoft.Xbox.TCUI) · risk: med · src: WU,WH,OD · rec: ⚠️ · ⚠️ Same sign-in breakage as Identity Provider
 - [x] **appx.xbox-app** — Xbox app (Microsoft.GamingApp, Microsoft.XboxApp) · risk: low · src: WU,WH,OD · rec: ➕ · Game Pass/launcher gone
-- [x] **appx.xbox-game-bar** — Xbox Game Bar (Microsoft.XboxGamingOverlay, XboxGameOverlay) · risk: med · src: RV,WU,WH,OD · rec: ➕ · 👤 · Also turns off recording and sends ms-gamebar links to nowhere, or Win+G asks for an app. Game sign-in stays
+- [x] **appx.xbox-game-bar** — Xbox Game Bar (Microsoft.XboxGamingOverlay, XboxGameOverlay) · risk: med · src: RV,WU,WH,OD · rec: ➕ · 👤 · Also turns off recording and sends ms-gamebar links to nowhere, or Win+G asks for an app. Game sign-in is separate: svc.xbox-services
 - [x] **appx.xbox-speech-overlay** — Xbox Speech To Text Overlay (Microsoft.XboxSpeechToTextOverlay) · risk: low · src: WU,OD · rec: ➕
 - [ ] **appx.xbox-gaming-services** — Gaming Services / GameCallableUI (Microsoft.GamingServices, Microsoft.XboxGameCallableUI) · risk: high · src: RT,OD · rec: ⚠️ · ⚠️ Game Pass/Store game dependency; only removed by RT's xbox-removal
 - [ ] **appx.xbox-winsxs-removal** — RT `winpackage xbox-removal` (strips Xbox stack at WinSxS level) + ms-gamebar URL protocol fix · risk: med · src: RV,RT · rec: ➕ · Not chosen by user; RV default OFF. Conflicts with the individual Xbox appx items
@@ -344,9 +344,10 @@ Appx ids name the package Name (family name = Name + `_<publisherId>`; resolve a
 - [ ] **svc.fax** — Fax service: set Disabled · risk: low · src: WH,OD,RS · rec: ➕ · 🔒 · Fax is an optional feature; rarely present
 - [x] **svc.remote-registry** — Remote Registry service: set Disabled · risk: low · src: OD,RS · rec: ✅ · 🔒 · Security hardening; breaks remote regedit/admin tools
 - [x] **svc.whesvc** — Windows Health and Optimized Experiences service (whesvc) and its notification tasks: Disabled · risk: low · src: RM · rec: ✅ · 🔒 · Records performance traces
+- [x] **svc.netbios-helper** — TCP/IP NetBIOS Helper (lmhosts): Disabled · risk: low · src: RM · rec: ✅ · 🔒 · Only helps NetBIOS, which svc.netbt switches off
 - [ ] **svc.bluetooth** — Bluetooth Support Service (bthserv): set Manual/Disabled · risk: med · src: RS · rec: ⚠️ · 🔒 · Only on desktops without Bluetooth peripherals; OD keeps BthAvctpSvc/BthHFSrv Automatic
-- [ ] **svc.xbox-services** — Xbox Live Auth, Game Save, Networking (XblAuthManager, XblGameSave, XboxNetApiSvc): Disabled; XboxGipSvc left alone · risk: med · src: WH,OD · rec: ➕ · 🔒 · Breaks Game Pass/Store game sign-in and cloud saves; WH default Manual; OD keeps Manual
-- [ ] **svc.cdp-connected-devices** — Connected Devices Platform (CDPSvc, CDPUserSvc): set Disabled · risk: med · src: WH · rec: ➕ · 🔒 · Breaks Nearby Sharing, Phone Link, Dynamic Lock; relevant since cross-device is removed
+- [x] **svc.xbox-services** — Xbox Live Auth, Game Save, Networking (XblAuthManager, XblGameSave, XboxNetApiSvc): Disabled; XboxGipSvc left alone · risk: med · src: WH,OD · rec: ➕ · 🔒 · Breaks Game Pass/Store game sign-in and cloud saves, also in some Steam games. Keep it with `apply -Skip svc.xbox-services`
+- [x] **svc.cdp-connected-devices** — Connected Devices Platform (CDPSvc, CDPUserSvc): set Disabled · risk: med · src: WH · rec: ➕ · 🔒 · Breaks Nearby Sharing, Phone Link, Dynamic Lock. Night Light and clipboard history still work. Keep it with `apply -Skip svc.cdp-connected-devices`
 - [ ] **svc.geolocation-maps** — Geolocation (lfsvc) Disabled; Downloaded Maps Manager (MapsBroker) Manual · risk: low · src: WU,WH,OD · rec: ➕ · 🔒 · lfsvc: location-dependent apps stop working. See privacy group
 - [ ] **svc.winutil-set** — winutil set: CscService Disabled, SharedAccess (ICS) Disabled, StorSvc Manual, MapsBroker Manual · risk: med · src: WU · rec: ⚠️ · 🔒 · SharedAccess off breaks Mobile Hotspot/ICS; StorSvc Manual affects Storage Sense/cache
 - [ ] **svc.retail-demo** — Retail Demo service (RetailDemo): set Disabled · risk: low · src: WH,OD · rec: ➕ · 🔒
@@ -406,6 +407,7 @@ Appx ids name the package Name (family name = Name + `_<publisherId>`; resolve a
 - [x] **task.account-sync** — Disable the tasks that sync consent, language and themes with the Microsoft account, and the account recovery reminder · risk: low · src: RM · rec: ✅ · Pairs with priv.settings-sync-off
 - [x] **task.recommended-troubleshooting** — Disable the recommended troubleshooting scan · risk: low · src: RM · rec: ✅ · Downloads and runs fixes that Microsoft picks
 - [x] **task.power-grid** — Disable the power grid forecast · risk: low · src: RM · rec: ✅ · Only picks greener hours for Windows Update
+- [x] **task.unused-business** — Disable the Remote Assistance, hotpatch monitor and Windows Information Protection tasks · risk: low · src: RM · rec: ✅ · Features that are off, need Enterprise, or are discontinued
 - [x] **task.etw-diagnostic-channels** — Turn off SleepStudy, Kernel-Processor-Power and UserModePowerService diagnostic ETW channels · risk: low · src: RV · rec: ✅ · wevtutil, not a task
 - [ ] **task.ngen-run-once** — Run .NET Framework NGEN tasks once to flush the queue (not disabled) · risk: low · src: RV · rec: ➕
 - [ ] **task.reg-idle-backup** — Re-enable automatic registry backup (EnablePeriodicBackup=1) and create daily AutoRegBackup task · risk: low · src: WU · rec: ➕ · Adds a task rather than removing one

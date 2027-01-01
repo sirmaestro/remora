@@ -133,6 +133,32 @@
             )
         }
         @{
+            Id = 'svc.cdp-connected-devices'; Name = 'Connected Devices Platform (CDPSvc, CDPUserSvc): Disabled'
+            Risk = 'med'; Phase = 20; Source = 'WH'; Reboot = $true
+            Note = 'Phone Link, Nearby Sharing and Dynamic Lock stop working. Night Light and the clipboard history do not need it (tested on 26300.10251). Keep it: apply -Skip svc.cdp-connected-devices.'
+            Actions = @(
+                @{ Type = 'Service'; Name = 'CDPSvc'; Start = 'Disabled'; StopNow = $true }
+                @{ Type = 'Service'; Name = 'CDPUserSvc'; Start = 'Disabled'; StopNow = $true }
+            )
+        }
+        @{
+            Id = 'svc.xbox-services'; Name = 'Xbox sign-in, cloud saves and networking (XblAuthManager, XblGameSave, XboxNetApiSvc): Disabled'
+            Risk = 'med'; Phase = 20; Source = 'WH,OD'; Reboot = $true
+            Note = 'Games that sign in to Xbox stop doing so: Game Pass, Store games, some Steam games. XboxGipSvc (controllers) is left alone. Keep it: apply -Skip svc.xbox-services.'
+            Actions = @(
+                @{ Type = 'Service'; Name = 'XblGameSave'; Start = 'Disabled'; StopNow = $true }
+                @{ Type = 'Service'; Name = 'XblAuthManager'; Start = 'Disabled'; StopNow = $true }
+                @{ Type = 'Service'; Name = 'XboxNetApiSvc'; Start = 'Disabled'; StopNow = $true }
+                @{ Type = 'ScheduledTask'; Path = '\Microsoft\XblGameSave\'; Name = 'XblGameSaveTask'; State = 'Disabled' }
+            )
+        }
+        @{
+            Id = 'svc.netbios-helper'; Name = 'TCP/IP NetBIOS Helper (lmhosts): Disabled'
+            Risk = 'low'; Phase = 20; Source = 'RM'
+            Note = 'It only helps NetBIOS, which svc.netbt switches off.'
+            Actions = @( @{ Type = 'Service'; Name = 'lmhosts'; Start = 'Disabled'; StopNow = $true } )
+        }
+        @{
             Id = 'svc.ai-fabric'; Name = 'Windows AI Fabric service (WSAIFabricSvc): Disabled'
             Risk = 'low'; Phase = 20; Source = 'WU,WH'
             Note = 'Complements the AI group. Default Automatic. N/A when absent.'

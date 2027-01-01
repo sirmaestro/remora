@@ -89,7 +89,11 @@ to not re-deriving things.
 - **Left on, with a reason:** `Flighting\OneSettings\RefreshCache` and `Diagnosis\UnexpectedCodepath` (Microsoft's remote settings; they may also deliver the
   rollback of a broken update, which we could not confirm), everything in `UpdateOrchestrator` (`updates run` has not been tested with a cumulative update yet),
   `InstallService` (Store app updates), `Setup\PITRTask` (restore points), `WlanSvc\CDSSync` (the VM has no Wi-Fi to test with), Internet Printing (may break
-  network printers), `XblGameSaveTask` and the Xbox services (cloud saves), KB890830 (the only malware scan left).
+  network printers), KB890830 (the only malware scan left).
+- **Off by default but optional** (user decision 2027-01-02): `svc.xbox-services` and `svc.cdp-connected-devices`; `apply -Skip <ids>` keeps them. The Xbox sign-in apps
+  stay installed, so that undoing the tweak is enough.
+- **Night Light does not need `CDPSvc`** on this build, although AtlasOS keeps it for that. A page in Settings can be tested without keyboard input: UI Automation in the
+  desktop session (`Invoke-GuestTask`), then read `CloudStore\...bluelightreductionstate`.
 
 ## Scheduled tasks and the staged copy
 
