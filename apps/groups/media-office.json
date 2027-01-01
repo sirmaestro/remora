@@ -1,0 +1,75 @@
+{
+  "$schema": "https://aka.ms/winget-packages.schema.2.0.json",
+  "CreationDate": "2026-10-21T00:00:00.000-00:00",
+  "Sources": [
+    {
+      "Packages": [
+        { "PackageIdentifier": "TheDocumentFoundation.LibreOffice" },
+        { "PackageIdentifier": "Nikse.SubtitleEdit" },
+        { "PackageIdentifier": "StirlingTools.StirlingPDF" },
+        { "PackageIdentifier": "DuongDieuPhap.ImageGlass" }
+      ],
+      "SourceDetails": {
+        "Argument": "https://cdn.winget.microsoft.com/cache",
+        "Identifier": "Microsoft.Winget.Source_8wekyb3d8bbwe",
+        "Name": "winget",
+        "Type": "Microsoft.PreIndexed.Package"
+      }
+    }
+  ],
+  "GitHubReleases": [
+    {
+      "Name": "mpv",
+      "Repo": "shinchiro/mpv-winbuild-cmake",
+      "AssetPattern": "^mpv-x86_64-v3-\\d{8}-git-[0-9a-f]+\\.7z$",
+      "AddToPath": true,
+      "PostInstall": {
+        "File": "mpv.com",
+        "Arguments": "--register"
+      }
+    }
+  ],
+  "Associations": [
+    {
+      "App": "LibreOffice",
+      "Match": "\\LibreOffice\\program\\",
+      "Types": [".odt", ".ods", ".odp", ".odg", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".rtf"]
+    },
+    {
+      "App": "Stirling-PDF",
+      "Match": "\\Stirling-PDF.exe",
+      "CreateProgIds": { "Exe": "%ProgramFiles%\\Stirling PDF\\Stirling-PDF.exe" },
+      "Types": [".pdf"]
+    },
+    {
+      "App": "ImageGlass",
+      "Match": "ImageGlass",
+      "RegisterCommand": {"File": "ImageGlass.exe", "Arguments": "--ig-set-default-viewer \"{types}\""},
+      "Types": [".jpg", ".jpeg", ".jpe", ".jfif", ".png", ".gif", ".bmp", ".dib", ".tif", ".tiff", ".webp", ".avif", ".heic", ".heif", ".jxl", ".ico", ".svg", ".psd", ".cr2", ".cr3", ".nef", ".arw", ".dng", ".orf", ".rw2", ".raf"]
+    },
+    {
+      "App": "mpv",
+      "Match": "mpv.exe",
+      "Types": [".mp4", ".mkv", ".webm", ".avi", ".mov", ".wmv", ".m4v", ".mpg", ".mpeg", ".ts", ".m2ts", ".mts", ".flv", ".3gp", ".ogv"]
+    },
+    {
+      "App": "Subtitle Edit",
+      "Match": "\\SubtitleEdit.exe",
+      "CreateProgIds": { "Exe": "%ProgramFiles%\\Subtitle Edit\\SubtitleEdit.exe" },
+      "Types": [".srt", ".ass", ".ssa", ".vtt", ".sub"]
+    }
+  ],
+  "AppSettings": [
+    {
+      "App": "ImageGlass",
+      "When": "%LOCALAPPDATA%\\Packages\\DuongDieuPhap.ImageGlass_dhvarhd5k2r8t",
+      "JsonFile": "%LOCALAPPDATA%\\Packages\\DuongDieuPhap.ImageGlass_dhvarhd5k2r8t\\LocalCache\\Local\\ImageGlass\\igconfig.json",
+      "Values": { "QuickSetupVersion": 10 }
+    },
+    {
+      "App": "Stirling-PDF",
+      "BlockInbound": "%ProgramFiles%\\Stirling PDF\\runtime\\jre\\bin\\java.exe"
+    }
+  ],
+  "WinGetVersion": "1.29.380"
+}

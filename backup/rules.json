@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "_comment": "Rules for Backup.ps1. Only what cannot simply be downloaded again is kept.",
+
+  "knownFolders": ["Desktop", "Documents", "Pictures", "Music", "Videos", "Downloads"],
+
+  "excludeDirNames": [
+    "node_modules", ".venv", "venv", "__pycache__", ".gradle", ".nuget", ".cache", ".tox", ".pytest_cache", ".mypy_cache",
+    "Cache", "Code Cache", "GPUCache", "ShaderCache", "DawnCache", "GrShaderCache", "Crashpad", "CrashDumps",
+    "Temp", "tmp", "$RECYCLE.BIN", "System Volume Information", "Logs", "logs"
+  ],
+
+  "excludeFileNames": [
+    "Thumbs.db", "desktop.ini", ".DS_Store", "ehthumbs.db", "~$*", "*.tmp", "*.temp", "*.log", "*.etl", "*.dmp", "*.mdmp",
+    "*.crdownload", "*.part", "*.partial", "*.download", "*.bak.tmp"
+  ],
+
+  "installerExtensions": [
+    ".exe", ".msi", ".msix", ".msixbundle", ".appx", ".appxbundle", ".msp", ".msu", ".cab", ".iso", ".img", ".dmg", ".pkg",
+    ".deb", ".rpm", ".apk"
+  ],
+  "_installerNote": "Installer files are skipped only under Downloads, or when they carry the Zone.Identifier mark (downloaded from the internet). An .exe you built or copied yourself elsewhere is kept.",
+
+  "downloadedArchiveExtensions": [".zip", ".7z", ".rar", ".tar", ".gz", ".tgz", ".xz", ".bz2"],
+  "_archiveNote": "Archives are skipped only under Downloads AND with the Zone.Identifier mark. They are listed in the plan so you can see them.",
+
+  "apps": [
+    { "name": "Git", "base": "Home", "paths": [".gitconfig", ".config\\git"] },
+    { "name": "SSH config", "base": "Home", "paths": [".ssh\\config", ".ssh\\known_hosts"] },
+    { "name": "SSH keys", "base": "Home", "paths": [".ssh\\id_*"], "secret": true },
+    { "name": "VS Code", "base": "Roaming", "paths": ["Code\\User\\settings.json", "Code\\User\\keybindings.json", "Code\\User\\tasks.json", "Code\\User\\snippets"] },
+    { "name": "Windows Terminal", "base": "Local", "paths": ["Packages\\Microsoft.WindowsTerminal_8wekyb3d8bbwe\\LocalState\\settings.json"] },
+    { "name": "Chrome (bookmarks, prefs)", "base": "Local", "paths": ["Google\\Chrome\\User Data\\Default\\Bookmarks", "Google\\Chrome\\User Data\\Default\\Preferences"] },
+    { "name": "Edge (bookmarks, prefs)", "base": "Local", "paths": ["Microsoft\\Edge\\User Data\\Default\\Bookmarks", "Microsoft\\Edge\\User Data\\Default\\Preferences"] },
+    { "name": "Brave (bookmarks, prefs)", "base": "Local", "paths": ["BraveSoftware\\Brave-Browser\\User Data\\Default\\Bookmarks", "BraveSoftware\\Brave-Browser\\User Data\\Default\\Preferences"] },
+    { "name": "Firefox (profile settings)", "base": "Roaming", "paths": ["Mozilla\\Firefox\\profiles.ini", "Mozilla\\Firefox\\Profiles\\*\\prefs.js", "Mozilla\\Firefox\\Profiles\\*\\user.js", "Mozilla\\Firefox\\Profiles\\*\\places.sqlite", "Mozilla\\Firefox\\Profiles\\*\\bookmarkbackups", "Mozilla\\Firefox\\Profiles\\*\\chrome", "Mozilla\\Firefox\\Profiles\\*\\containers.json", "Mozilla\\Firefox\\Profiles\\*\\handlers.json"] },
+    { "name": "Firefox (saved logins)", "base": "Roaming", "paths": ["Mozilla\\Firefox\\Profiles\\*\\logins.json", "Mozilla\\Firefox\\Profiles\\*\\key4.db"], "secret": true },
+    { "name": "Notepad++", "base": "Roaming", "paths": ["Notepad++\\*.xml", "Notepad++\\themes", "Notepad++\\userDefineLangs"] },
+    { "name": "mpv", "base": "Roaming", "paths": ["mpv"] },
+    { "name": "VLC", "base": "Roaming", "paths": ["vlc\\vlcrc"] },
+    { "name": "Ludusavi", "base": "Roaming", "paths": ["ludusavi\\config.yaml"] }
+  ],
+
+  "registry": [
+    { "name": "7-Zip", "key": "HKCU\\Software\\7-Zip" }
+  ]
+}
